@@ -1,0 +1,71 @@
+ACTION: Reader 1 started reading file 0
+Readers on files: File1=1 File2=0 File3=0
+Writer active: NO
+File contents: Initial | Initial | Initial
+---------------------------
+
+ACTION: Reader 2 started reading file 1
+Readers on files: File1=1 File2=1 File3=0
+Writer active: NO
+File contents: Initial | Initial | Initial
+---------------------------
+
+ACTION: Reader 3 started reading file 2
+Readers on files: File1=1 File2=1 File3=1
+Writer active: NO
+File contents: Initial | Initial | Initial
+---------------------------
+
+ACTION: Reader 1 finished reading
+Readers on files: File1=0 File2=1 File3=1
+Writer active: NO
+File contents: Initial | Initial | Initial
+---------------------------
+
+ACTION: Reader 2 finished reading
+Readers on files: File1=0 File2=0 File3=1
+Writer active: NO
+File contents: Initial | Initial | Initial
+---------------------------
+
+ACTION: Reader 3 finished reading
+Readers on files: File1=0 File2=0 File3=0
+Writer active: NO
+File contents: Initial | Initial | Initial
+---------------------------
+
+ACTION: Writer started writing
+Readers on files: File1=0 File2=0 File3=0
+Writer active: YES
+File contents: Initial | Initial | Initial
+---------------------------
+
+ACTION: Writer finished writing
+Readers on files: File1=0 File2=0 File3=0
+Writer active: NO
+File contents: Update_742 | Update_742 | Update_742
+---------------------------
+
+ACTION: Reader 4 started reading file 0
+Readers on files: File1=1 File2=0 File3=0
+Writer active: NO
+File contents: Update_742 | Update_742 | Update_742
+---------------------------
+
+ACTION: Reader 5 started reading file 1
+Readers on files: File1=1 File2=1 File3=0
+Writer active: NO
+File contents: Update_742 | Update_742 | Update_742
+---------------------------
+
+ACTION: Reader 4 finished reading
+Readers on files: File1=0 File2=1 File3=0
+Writer active: NO
+File contents: Update_742 | Update_742 | Update_742
+---------------------------
+
+ACTION: Reader 5 finished reading
+Readers on files: File1=0 File2=0 File3=0
+Writer active: NO
+File contents: Update_742 | Update_742 | Update_742
+---------------------------
