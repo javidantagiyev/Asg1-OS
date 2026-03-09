@@ -1,0 +1,90 @@
+READERS-WRITERS PROBLEM WITH LOAD BALANCING
+Operating Systems Assignment 1
+
+
+1. INTRODUCTION
+
+The Readers-Writers problem is a classical synchronization problem in operating systems. It involves multiple reader threads and writer threads accessing a shared resource. The main challenge is to allow multiple readers to read the resource simultaneously while ensuring that writers have exclusive access when modifying the resource.
+
+In this assignment, the traditional Readers-Writers problem is extended with two additional requirements: writer priority and load balancing across multiple file replicas. The goal is to ensure fair access, efficient resource usage, and proper synchronization between threads.
+
+
+2. SYSTEM DESIGN
+
+The system simulates a shared file system consisting of three replicas of the same text file. Multiple reader threads and one writer thread interact with these files.
+
+The components of the system include:
+
+- Multiple reader threads that read the file once and terminate.
+- A single writer thread that periodically updates the files.
+- Three replicas of the same file to allow parallel read operations.
+
+Readers can access any of the replicas, but the system distributes them in a balanced way to minimize load differences between the files.
+
+
+3. SYNCHRONIZATION MECHANISM
+
+To ensure safe concurrent access, the program uses synchronization primitives including mutexes and condition variables.
+
+A mutex is used to protect shared variables such as reader counters and writer status flags. Condition variables are used to coordinate access between readers and the writer.
+
+Two important state indicators are maintained:
+
+- writerActive: indicates that the writer is currently modifying the files.
+- writerWaiting: indicates that the writer intends to write and readers should wait.
+
+When the writer signals its intention to write, all new readers are blocked until the writer completes its operation. This guarantees writer priority and prevents writer starvation.
+
+
+4. LOAD BALANCING STRATEGY
+
+The system maintains a counter for the number of readers currently accessing each file replica.
+
+When a reader thread begins execution, it selects the replica that currently has the smallest number of active readers. This ensures that readers are distributed as evenly as possible across the available replicas.
+
+This approach improves system efficiency and prevents situations where one replica becomes overloaded while others remain unused.
+
+
+5. THREAD BEHAVIOR
+
+Reader Threads:
+
+Reader threads are created at random time intervals. Each reader performs the following steps:
+
+1. Waits if the writer is active or waiting.
+2. Selects the file replica with the fewest readers.
+3. Reads the file content once.
+4. Releases the resource and terminates.
+
+Writer Thread:
+
+The writer thread operates continuously in a loop. Its behavior is as follows:
+
+1. Sleeps for a random duration to simulate periodic updates.
+2. Waits until all readers finish accessing the files.
+3. Locks access to all replicas.
+4. Updates the contents of all three files simultaneously.
+5. Releases the files and allows readers to continue.
+
+
+6. LOGGING SYSTEM
+
+The program maintains a log file called "log.txt" to record system activity.
+
+Each read or write operation generates a log entry containing:
+
+- The number of readers currently accessing each replica
+- Whether the writer is active
+- The current contents of all file replicas
+- A short description of the performed operation
+
+This logging mechanism helps track system behavior and verify correct synchronization.
+
+
+7. CONCLUSION
+
+This implementation demonstrates a practical solution to the Readers-Writers synchronization problem while ensuring writer priority and balanced access across multiple replicas.
+
+By using mutexes, condition variables, and a load balancing strategy, the system guarantees thread-safe operations and efficient resource utilization.
+
+The project highlights important concepts in concurrent programming, including synchronization, fairness, and thread coordination.
